@@ -1311,3 +1311,240 @@ footer {
   width: 20px;
   height: 20px;
 }
+
+/* ============================
+   MOBILE & DEVICE ENHANCEMENTS
+   (appended — desktop unchanged)
+   ============================ */
+
+/* ── Tablet (768–1023px): collapse grid-3 and page-hero ── */
+@media (max-width: 1023px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-hero {
+    padding: 140px 0 70px;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* ── Mobile (≤767px): container, hero, footer, cookie ── */
+@media (max-width: 767px) {
+  /* Container — tighter side padding */
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-sm {
+    padding: 40px 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  /* Page hero — less top padding needed for mobile navbar */
+  .page-hero {
+    padding: 110px 0 56px;
+  }
+
+  /* Statement section */
+  .statement-section {
+    padding: 70px 0;
+  }
+
+  /* Stats strip */
+  .stats-strip {
+    padding: 48px 0;
+  }
+
+  /* Footer brand paragraph — allow full width on mobile */
+  .footer-brand p {
+    max-width: none;
+  }
+
+  /* Cookie banner — stack text above button */
+  .cookie-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1.25rem;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .cookie-btn {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  /* Back-to-top — smaller on mobile */
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  /* Timeline — slightly closer */
+  .timeline {
+    padding-left: 2.25rem;
+  }
+
+  .timeline-item {
+    margin-bottom: 2.5rem;
+  }
+
+  /* Pillars — keep 1 col (already set) but fix padding */
+  .pillar-card {
+    padding: 1.5rem;
+  }
+
+  /* Card padding */
+  .card {
+    padding: 1.5rem;
+  }
+
+  /* Btn group: full width stretch */
+  .btn-group {
+    width: 100%;
+  }
+
+  .btn-group .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Legal sidebar already hidden; hide note too */
+  .legal-sidebar-nav {
+    display: none;
+  }
+}
+
+/* ── Very small phones (≤479px) ── */
+@media (max-width: 479px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .page-hero {
+    padding: 100px 0 48px;
+  }
+
+  /* Stats — 2 cols but tighter */
+  .stats-grid {
+    gap: 1.25rem;
+  }
+
+  .stat-item .stat-number {
+    font-size: 2rem;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  .btn-lg {
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* Cards */
+  .card {
+    padding: 1.25rem;
+  }
+
+  .pillar-card {
+    padding: 1.1rem;
+    gap: 1rem;
+  }
+
+  .pillar-number {
+    font-size: 1.6rem;
+  }
+
+  /* Timeline */
+  .timeline {
+    padding-left: 2rem;
+  }
+
+  .timeline-number {
+    left: -2rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  /* Footer grid gap */
+  .footer-grid {
+    gap: 1.5rem;
+  }
+
+  /* Grid gaps */
+  .grid-2, .grid-3 {
+    gap: 1.25rem;
+  }
+
+  /* Nav logo text — hide subtitle on very small */
+  .navbar-logo svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ── Safe-area insets (iPhone X+ notch / home bar) ── */
+footer {
+  padding-bottom: max(30px, calc(30px + env(safe-area-inset-bottom, 0px)));
+}
+
+/* ── Touch target — ensure tap targets are ≥44px ── */
+@media (hover: none) and (pointer: coarse) {
+  .navbar-links a {
+    padding: 0.5rem 0;
+    display: inline-block;
+  }
+
+  .mobile-menu a {
+    padding: 0.75rem 0;
+  }
+
+  .footer-col ul li a {
+    padding: 4px 0;
+    display: inline-block;
+  }
+
+  .form-control {
+    font-size: 16px; /* prevents iOS auto-zoom on focus */
+  }
+
+  select.form-control {
+    font-size: 16px;
+  }
+
+  textarea.form-control {
+    font-size: 16px;
+  }
+}
+
+/* ── Prevent iOS font size inflation on orientation change ── */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
