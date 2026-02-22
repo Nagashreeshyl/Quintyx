@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | Quintyx Capital Management</title>
+    <meta name="description"
+        content="Learn about Quintyx Capital Management — our team, mission, and the institutional-grade quantitative framework that drives our approach." />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            text-align: center;
+            transition: transform var(--transition), border-color var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cyan-dim);
+        }
+
+        .value-card .icon-wrap {
+            width: 56px;
+            height: 56px;
+            background: var(--cyan-dim);
+            border: 1px solid var(--cyan-glow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .value-card .icon-wrap svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .value-card h3 {
+            font-size: 1rem;
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            color: var(--white-muted);
+        }
+
+        .team-note {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--cyan);
+            border-radius: var(--radius);
+            padding: 2rem 2.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .team-note p {
+            font-size: 1rem;
+            line-height: 1.85;
+        }
+
+        .about-highlight {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            align-items: flex-start;
+        }
+
+        .about-highlight .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--cyan);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1;
+            opacity: 0.5;
+            flex-shrink: 0;
+        }
+
+        .about-highlight h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.4rem;
+        }
+
+        .about-highlight p {
+            font-size: 0.9rem;
+            color: var(--white-muted);
+        }
+
+        @media (max-width: 767px) {
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <img src="images/logo-white.svg" alt="Quintyx" width="36" height="36" />
+                <div class="logo-name">Quintyx <span>Capital</span></div>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="what-we-do.html">What We Do</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="philosophy.html">Investment Philosophy</a></li>
+                <li><a href="investors.html" class="nav-cta">For Investors</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="mobile-menu">
+        <a href="index.html">Home</a><a href="what-we-do.html">What We Do</a><a href="about.html">About Us</a>
+        <a href="philosophy.html">Investment Philosophy</a><a href="investors.html">For Investors</a><a
+            href="contact.html">Contact</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <header class="page-hero">
+        <div class="data-grid" aria-hidden="true"></div>
+        <div class="container">
+            <p class="page-hero-label">About Us</p>
+            <h1>Built on Discipline.<br />Driven by Data.</h1>
+            <p>Quintyx Capital Management was founded on a simple but powerful conviction: that systematic, data-driven
+                investing — free from emotion and bias — represents the most disciplined path to long-term capital
+                growth.</p>
+        </div>
+    </header>
+
+    <!-- WHO WE ARE -->
+    <section class="section" style="background:var(--navy);">
+        <div class="container">
+            <div class="grid-2" style="gap:4rem;align-items:center;">
+                <div data-aos="fade-right">
+                    <span class="section-label">Who We Are</span>
+                    <h2 class="section-title">A Systematic Investment Firm</h2>
+                    <div class="divider"></div>
+                    <p style="margin-bottom:1.25rem;">
+                        Quintyx Capital Management is a global quantitative investment firm designed from the ground up
+                        to deploy systematic, multi-strategy investment frameworks across global markets.
+                    </p>
+                    <p style="margin-bottom:1.25rem;">
+                        We are not a traditional discretionary fund. Every investment decision we make is driven by
+                        data, tested against history, and governed by strict risk controls — not opinion, not emotion,
+                        not market noise.
+                    </p>
+                    <p>
+                        Our mission is institutional in nature: to build a rigorous, scalable, and transparent
+                        quantitative asset management platform that generates consistent, risk-adjusted performance for
+                        our investors.
+                    </p>
+                </div>
+                <div data-aos="fade-left" style="display:flex;flex-direction:column;gap:1.25rem;">
+                    <div class="about-highlight">
+                        <div class="num">01</div>
+                        <div>
+                            <h4>Founded on Quantitative Principles</h4>
+                            <p>Our investment process is entirely driven by quantitative models, historical research,
+                                and systematic rule sets — with no discretionary overrides.</p>
+                        </div>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="num">02</div>
+                        <div>
+                            <h4>Multi-Asset, Multi-Strategy</h4>
+                            <p>We operate across FX, equities, commodities, and fixed income with diversified strategies
+                                designed to reduce correlation and smooth portfolio volatility.</p>
+                        </div>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="num">03</div>
+                        <div>
+                            <h4>Transparency First</h4>
+                            <p>We believe investors deserve clarity about process, risk, and approach — not opaque
+                                promises. Our methodology is documented, tested, and explainable.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR VALUES -->
+    <section class="section" style="background:var(--navy-mid);">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-label">Core Values</span>
+                <h2 class="section-title">What We Stand For</h2>
+                <div class="divider divider-center"></div>
+                <p class="section-subtitle max-w-700">Six principles that shape every decision, every strategy, and
+                    every investor relationship at Quintyx.</p>
+            </div>
+            <div class="value-grid">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <h3>Integrity</h3>
+                    <p>We do not make promises we cannot keep. Honesty and transparency with investors are
+                        non-negotiable.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <h3>Discipline</h3>
+                    <p>Systematic rules are followed rigorously. We do not deviate from our process because of market
+                        sentiment or short-term noise.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                    </div>
+                    <h3>Data Precision</h3>
+                    <p>Every strategy is built on rigorous data analysis, back-testing, and quantitative validation
+                        before any capital is deployed.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3>Investor Alignment</h3>
+                    <p>Our interests are aligned with our investors. We succeed only when our strategies deliver
+                        disciplined, long-term value.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                    </div>
+                    <h3>Risk Consciousness</h3>
+                    <p>Capital preservation is never sacrificed for return. Risk analysis precedes every allocation
+                        decision, without exception.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                            <polyline points="2 17 12 22 22 17" />
+                            <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>We invest continuously in research, model development, and infrastructure to ensure our
+                        strategies remain robust and relevant.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM NOTE -->
+    <section class="section" style="background:var(--navy);">
+        <div class="container text-center">
+            <div data-aos="fade-up">
+                <span class="section-label">Our Team</span>
+                <h2 class="section-title" style="margin-bottom:2rem;">The People Behind the Models</h2>
+            </div>
+            <div class="team-note" data-aos="fade-up" data-aos-delay="100">
+                <p>
+                    Quintyx Capital Management is built by a team of quantitative researchers, systematic traders, risk
+                    professionals, and technology specialists. We bring together diverse expertise from mathematics,
+                    computer science, financial engineering, and institutional investment management.
+                </p>
+                <p style="margin-top:1rem;">
+                    Our team operates with a shared commitment to rigorous process, intellectual honesty, and continuous
+                    improvement. We are students of the market who believe data, not opinion, should drive every
+                    decision.
+                </p>
+                <p style="margin-top:1rem;">
+                    As we grow, we are building an institution — one that places systematic discipline, investor
+                    transparency, and long-term capital stewardship at the center of everything we do.
+                </p>
+            </div>
+            <div style="margin-top:3rem;" data-aos="fade-up" data-aos-delay="200">
+                <a href="contact.html" class="btn btn-primary btn-lg" style="margin-right:1rem;">Get in Touch</a>
+                <a href="philosophy.html" class="btn btn-outline btn-lg">Our Philosophy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISION STATEMENT -->
+    <section class="statement-section">
+        <div class="container">
+            <div data-aos="fade-up">
+                <span class="section-label" style="display:block;text-align:center;margin-bottom:1.5rem;">Our
+                    Purpose</span>
+                <p class="statement-text">
+                    "To build a globally respected quantitative asset management firm that empowers investors to
+                    <em>preserve and grow capital</em> in an inflationary world."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="images/logo-white.svg" alt="Quintyx" width="32" height="32" />
+                        <div class="logo-text">Quintyx <span>Capital</span></div>
+                    </div>
+                    <p>A global quantitative investment firm focused on systematic, AI-driven, multi-strategy investing.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="what-we-do.html">What We Do</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="philosophy.html">Investment Philosophy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Investors</h4>
+                    <ul>
+                        <li><a href="investors.html">Register Interest</a></li>
+                        <li><a href="risk-disclosure.html">Risk Disclosure</a></li>
+                        <li><a href="risk-disclosure.html#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <a href="mailto:trishachheladiya2009@gmail.com"
+                            style="color:var(--white-muted);font-size:0.88rem;">trishachheladiya2009@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Quintyx Capital Management. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="risk-disclosure.html#privacy">Privacy Policy</a>
+                    <a href="risk-disclosure.html#terms">Terms of Use</a>
+                    <a href="risk-disclosure.html">Risk Disclosure</a>
+                </div>
+            </div>
+            <p class="footer-legal-note">This website is for informational purposes only. No investment advice is
+                provided. Past performance is not indicative of future results.</p>
+        </div>
+    </footer>
+    <div class="cookie-banner" id="cookieBanner">
+        <p>We use cookies to improve your experience. <a href="risk-disclosure.html#cookies">Cookie Policy</a>.</p>
+        <button class="cookie-btn" id="cookieAccept">Accept</button>
+    </div>
+    <button class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

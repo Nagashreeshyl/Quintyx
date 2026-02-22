@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | Quintyx Capital Management</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0B1D3A;
+            --navy-dark: #070f1e;
+            --surface: #0f2040;
+            --surface2: #132a52;
+            --cyan: #00D4FF;
+            --cyan-dim: rgba(0, 212, 255, 0.08);
+            --cyan-glow: rgba(0, 212, 255, 0.25);
+            --white: #F0F0F0;
+            --white-muted: rgba(240, 240, 240, 0.55);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-cyan: rgba(0, 212, 255, 0.2);
+            --error: #ff6b6b;
+            --success: #00D4FF;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy-dark);
+            color: var(--white);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ── LOGIN SCREEN ── */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0, 212, 255, 0.08) 0%, transparent 70%),
+                var(--navy-dark);
+        }
+
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow);
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--cyan-dim);
+            border: 1px solid var(--border-cyan);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-logo-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .login-logo-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--white);
+        }
+
+        .login-logo-name span {
+            color: var(--cyan);
+        }
+
+        .login-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            background: var(--cyan-dim);
+            border: 1px solid var(--border-cyan);
+            border-radius: 4px;
+            padding: 2px 8px;
+            margin-left: 0.5rem;
+        }
+
+        .login-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .login-subtitle {
+            font-size: 0.875rem;
+            color: var(--white-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Form controls */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--white-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--navy-dark);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--cyan);
+        }
+
+        input::placeholder {
+            color: var(--white-muted);
+        }
+
+        .login-error {
+            font-size: 0.85rem;
+            color: var(--error);
+            background: rgba(255, 107, 107, 0.08);
+            border: 1px solid rgba(255, 107, 107, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 1.25rem;
+            display: none;
+        }
+
+        .login-error:not(:empty) {
+            display: block;
+        }
+
+        .btn-signin {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--cyan);
+            color: var(--navy-dark);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .btn-signin:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-signin:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-note {
+            font-size: 0.8rem;
+            color: var(--white-muted);
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        /* ── DASHBOARD ── */
+        #dashboard {
+            display: none;
+        }
+
+        .admin-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .admin-logo img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .admin-logo span {
+            color: var(--cyan);
+        }
+
+        .admin-header-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            background: var(--cyan-dim);
+            border: 1px solid var(--border-cyan);
+            border-radius: 4px;
+            padding: 2px 7px;
+        }
+
+        .admin-header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-user {
+            font-size: 0.82rem;
+            color: var(--white-muted);
+        }
+
+        .btn-logout {
+            padding: 0.45rem 1rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--white-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .btn-logout svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .admin-main {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Stats strip */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--cyan-dim);
+            border: 1px solid var(--border-cyan);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--white-muted);
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        /* Tabs */
+        .admin-tabs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+        }
+
+        .admin-tab {
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--white-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .admin-tab.active {
+            background: var(--cyan-dim);
+            color: var(--cyan);
+            border: 1px solid var(--border-cyan);
+        }
+
+        .tab-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: var(--border-cyan);
+            color: var(--cyan);
+            border-radius: 999px;
+            padding: 1px 6px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .btn-refresh {
+            padding: 0.5rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--white-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-refresh:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .btn-refresh svg {
+            width: 13px;
+            height: 13px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+        }
+
+        /* Tab panels */
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Table */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .table-wrap thead tr {
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-wrap thead th {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--white-muted);
+            white-space: nowrap;
+        }
+
+        .table-wrap tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .table-wrap tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .table-wrap tbody tr:hover {
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .table-wrap tbody td {
+            padding: 0.85rem 1rem;
+            color: var(--white);
+            vertical-align: top;
+        }
+
+        .table-link {
+            color: var(--cyan);
+            transition: opacity 0.15s;
+        }
+
+        .table-link:hover {
+            opacity: 0.75;
+        }
+
+        .msg-cell {
+            max-width: 220px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--white-muted);
+            cursor: default;
+        }
+
+        .muted {
+            color: var(--white-muted);
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 3rem !important;
+            color: var(--white-muted);
+            font-style: italic;
+        }
+
+        .error-row {
+            color: var(--error) !important;
+        }
+
+        /* Loader */
+        .table-loader {
+            text-align: center;
+            padding: 2rem;
+            color: var(--white-muted);
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .table-loader::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--cyan);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-header {
+                padding: 0 1rem;
+            }
+
+            .admin-main {
+                padding: 1rem;
+            }
+
+            .admin-user {
+                display: none;
+            }
+
+            .table-wrap {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════
+         LOGIN SCREEN
+         ══════════════════════════════ -->
+    <div id="loginScreen">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="login-logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="3" height="9" />
+                        <rect x="9" y="7" width="3" height="13" />
+                        <rect x="15" y="3" width="3" height="17" />
+                        <path d="M12 2a10 10 0 1 0 10 10" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="login-logo-name">Quintyx <span>Capital</span></div>
+                </div>
+                <span class="login-badge">Admin</span>
+            </div>
+
+            <p class="login-title">Secure Admin Access</p>
+            <p class="login-subtitle">Authorised personnel only. Sign in with your admin credentials.</p>
+
+            <p class="login-error" id="loginError"></p>
+
+            <form id="adminLoginForm" novalidate>
+                <div class="form-group">
+                    <label for="adminEmail">Email Address</label>
+                    <input type="email" id="adminEmail" name="email" placeholder="admin@quintyx.com" required
+                        autocomplete="username" />
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" name="password" placeholder="••••••••••" required
+                        autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn-signin">Sign In</button>
+            </form>
+
+            <p class="login-note">Access restricted to authorised administrators only.</p>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         DASHBOARD
+         ══════════════════════════════ -->
+    <div id="dashboard">
+
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <div class="admin-logo">
+                    <img src="images/logo-white.svg" alt="Quintyx" />
+                    Quintyx <span>Capital</span>
+                </div>
+                <span class="admin-header-badge">Admin Dashboard</span>
+            </div>
+            <div class="admin-header-right">
+                <span class="admin-user" id="adminEmail_display"></span>
+                <button class="btn-logout" id="logoutBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Sign Out
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="admin-main">
+
+            <!-- Stats -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="stat-label">Investor Submissions</div>
+                        <div class="stat-value" id="totalInvestors">—</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="stat-label">Contact Messages</div>
+                        <div class="stat-value" id="totalContacts">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs bar -->
+            <div class="admin-tabs-bar">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-target="panelInvestors">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        Investor Interest
+                        <span class="tab-badge" id="investorCount">0</span>
+                    </button>
+                    <button class="admin-tab" data-target="panelContacts">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        Contact Messages
+                        <span class="tab-badge" id="contactCount">0</span>
+                    </button>
+                </div>
+                <button class="btn-refresh" id="refreshBtn">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="23 4 23 10 17 10" />
+                        <polyline points="1 20 1 14 7 14" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Panel: Investor Interest -->
+            <div class="tab-panel active" id="panelInvestors">
+                <div class="table-wrap">
+                    <div class="table-loader" id="investorLoader">Loading submissions…</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Submitted</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Country</th>
+                                <th>Investor Type</th>
+                                <th>Investment Range</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investorTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel: Contact Messages -->
+            <div class="tab-panel" id="panelContacts">
+                <div class="table-wrap">
+                    <div class="table-loader" id="contactLoader">Loading messages…</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Submitted</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Firebase SDKs (CDN — always allowed) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+    /* ============================================================
+       QUINTYX ADMIN — Firebase config + admin logic (inlined to
+       avoid CORS block when page is opened from file:// protocol)
+       ============================================================ */
+
+    // ── Firebase config ──────────────────────────────────────────
+    const firebaseConfig = {
+        apiKey:            "AIzaSyD7xf0-ozrg3QM4KwGjSzq-RwX0sWDLemM",
+        authDomain:        "quintyx-c6bb3.firebaseapp.com",
+        projectId:         "quintyx-c6bb3",
+        storageBucket:     "quintyx-c6bb3.firebasestorage.app",
+        messagingSenderId: "870830729191",
+        appId:             "1:870830729191:web:4c29b86fd1d15093f3ff42"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db   = firebase.firestore();
+    const auth = firebase.auth();
+
+    // ── Admin allowlist ──────────────────────────────────────────
+    const ADMIN_EMAILS = [
+        'nagashreeshyl@gmail.com',
+        'trishachheladiya2009@gmail.com'
+    ];
+
+    // ── Helpers ──────────────────────────────────────────────────
+    function formatTs(ts) {
+        if (!ts) return '—';
+        const d = ts.toDate ? ts.toDate() : new Date(ts);
+        return d.toLocaleString('en-IN', {
+            day:'2-digit', month:'short', year:'numeric',
+            hour:'2-digit', minute:'2-digit', hour12:true
+        });
+    }
+    function esc(str) {
+        if (!str) return '—';
+        return String(str)
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+            .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function showScreen(id) {
+        const loginEl = document.getElementById('loginScreen');
+        const dashEl  = document.getElementById('dashboard');
+        // Must set EXPLICIT values — empty string '' reverts to CSS which has
+        // #dashboard { display: none } so the dashboard would stay invisible.
+        if (loginEl) loginEl.style.display = (id === 'loginScreen') ? 'flex'  : 'none';
+        if (dashEl)  dashEl.style.display  = (id === 'dashboard')   ? 'block' : 'none';
+    }
+
+    // ── Login form ────────────────────────────────────────────────
+    document.getElementById('adminLoginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const errEl  = document.getElementById('loginError');
+        errEl.textContent = '';
+        const email  = document.getElementById('adminEmail').value.trim();
+        const pass   = document.getElementById('adminPassword').value;
+        const btn    = e.target.querySelector('button[type="submit"]');
+
+        if (!ADMIN_EMAILS.includes(email.toLowerCase())) {
+            errEl.textContent = 'Access denied. This email is not authorised.';
+            return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Signing in…';
+        try {
+            await auth.signInWithEmailAndPassword(email, pass);
+        } catch(err) {
+            let msg = 'Sign-in failed. Please check your credentials.';
+            if (['auth/wrong-password','auth/invalid-credential'].includes(err.code))
+                msg = 'Incorrect password. Please try again.';
+            else if (err.code === 'auth/user-not-found')
+                msg = 'No account found for this email.';
+            else if (err.code === 'auth/too-many-requests')
+                msg = 'Too many attempts. Please wait and try again.';
+            errEl.textContent = msg;
+            btn.disabled = false;
+            btn.textContent = 'Sign In';
+        }
+    });
+
+    // ── Auth state ────────────────────────────────────────────────
+    auth.onAuthStateChanged(user => {
+        if (user && ADMIN_EMAILS.includes(user.email.toLowerCase())) {
+            document.getElementById('adminEmail_display').textContent = user.email;
+            showScreen('dashboard');
+            loadAllData();
+        } else {
+            if (user) auth.signOut();
+            showScreen('loginScreen');
+        }
+    });
+
+    // ── Logout ────────────────────────────────────────────────────
+    document.getElementById('logoutBtn').addEventListener('click', () => auth.signOut());
+
+    // ── Tabs ──────────────────────────────────────────────────────
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.target)?.classList.add('active');
+        });
+    });
+
+    // ── Refresh button ────────────────────────────────────────────
+    document.getElementById('refreshBtn').addEventListener('click', () => loadAllData());
+
+    // ── Load all data ─────────────────────────────────────────────
+    async function loadAllData() {
+        await Promise.all([loadInvestors(), loadContacts()]);
+    }
+
+    // ── Investors ─────────────────────────────────────────────────
+    async function loadInvestors() {
+        const tbody  = document.getElementById('investorTableBody');
+        const count  = document.getElementById('investorCount');
+        const loader = document.getElementById('investorLoader');
+        const total  = document.getElementById('totalInvestors');
+        loader.style.display = '';
+        tbody.innerHTML = '';
+
+        try {
+            const snap = await db.collection('investorInterest').get();
+
+            // Sort client-side by submittedAt descending
+            const docs = snap.docs.slice().sort((a, b) => {
+                const ta = a.data().submittedAt?.toDate?.() || 0;
+                const tb = b.data().submittedAt?.toDate?.() || 0;
+                return tb - ta;
+            });
+
+            count.textContent = snap.size;
+            total.textContent = snap.size;
+
+            if (docs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-row">No submissions yet.</td></tr>';
+            } else {
+                docs.forEach(doc => {
+                    const d = doc.data();
+                    tbody.insertAdjacentHTML('beforeend', `
+                    <tr>
+                        <td>${formatTs(d.submittedAt)}</td>
+                        <td>${esc(d.fullName)}</td>
+                        <td><a href="mailto:${esc(d.email)}" class="table-link">${esc(d.email)}</a></td>
+                        <td>${esc(d.country)}</td>
+                        <td>${esc(d.investorType)}</td>
+                        <td>${esc(d.investmentRange)}</td>
+                        <td class="msg-cell" title="${esc(d.message)}">${d.message ? esc(d.message) : '<span class="muted">—</span>'}</td>
+                    </tr>`);
+                });
+            }
+        } catch (err) {
+            console.error('Investors load error:', err);
+            tbody.innerHTML = `<tr><td colspan="7" class="empty-row error-row">Error loading data: ${esc(err.message)}</td></tr>`;
+        } finally {
+            loader.style.display = 'none';
+        }
+    }
+
+    // ── Contacts ──────────────────────────────────────────────────
+    async function loadContacts() {
+        const tbody  = document.getElementById('contactTableBody');
+        const count  = document.getElementById('contactCount');
+        const loader = document.getElementById('contactLoader');
+        const total  = document.getElementById('totalContacts');
+        loader.style.display = '';
+        tbody.innerHTML = '';
+
+        try {
+            const snap = await db.collection('contactMessages').get();
+
+            const docs = snap.docs.slice().sort((a, b) => {
+                const ta = a.data().submittedAt?.toDate?.() || 0;
+                const tb = b.data().submittedAt?.toDate?.() || 0;
+                return tb - ta;
+            });
+
+            count.textContent = snap.size;
+            total.textContent = snap.size;
+
+            if (docs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-row">No messages yet.</td></tr>';
+            } else {
+                docs.forEach(doc => {
+                    const d = doc.data();
+                    tbody.insertAdjacentHTML('beforeend', `
+                    <tr>
+                        <td>${formatTs(d.submittedAt)}</td>
+                        <td>${esc(d.name)}</td>
+                        <td><a href="mailto:${esc(d.email)}" class="table-link">${esc(d.email)}</a></td>
+                        <td>${esc(d.subject)}</td>
+                        <td class="msg-cell" title="${esc(d.message)}">${esc(d.message)}</td>
+                    </tr>`);
+                });
+            }
+        } catch (err) {
+            console.error('Contacts load error:', err);
+            tbody.innerHTML = `<tr><td colspan="5" class="empty-row error-row">Error loading data: ${esc(err.message)}</td></tr>`;
+        } finally {
+            loader.style.display = 'none';
+        }
+    }
+    </script>
+</body>
+
+</html>

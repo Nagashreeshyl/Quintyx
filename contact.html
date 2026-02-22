@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Quintyx Capital Management</title>
+    <meta name="description"
+        content="Get in touch with Quintyx Capital Management. Contact us for investor enquiries, press, or general information." />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .contact-section {
+            padding: 80px 0 100px;
+            background: var(--navy);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            font-size: 0.975rem;
+            color: var(--white-muted);
+            line-height: 1.85;
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+            transition: border-color var(--transition);
+        }
+
+        .contact-detail:hover {
+            border-color: var(--cyan-dim);
+        }
+
+        .contact-detail-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--cyan-dim);
+            border: 1px solid var(--cyan-glow);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-detail-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .contact-detail-text strong {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--white-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-detail-text a,
+        .contact-detail-text span {
+            font-size: 0.95rem;
+            color: var(--white);
+        }
+
+        .contact-detail-text a {
+            transition: color var(--transition);
+        }
+
+        .contact-detail-text a:hover {
+            color: var(--cyan);
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+        }
+
+        .form-card h3 {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-card>p {
+            font-size: 0.9rem;
+            color: var(--white-muted);
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <img src="images/logo-white.svg" alt="Quintyx" width="36" height="36" />
+                <div class="logo-name">Quintyx <span>Capital</span></div>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="what-we-do.html">What We Do</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="philosophy.html">Investment Philosophy</a></li>
+                <li><a href="investors.html" class="nav-cta">For Investors</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="mobile-menu">
+        <a href="index.html">Home</a><a href="what-we-do.html">What We Do</a><a href="about.html">About Us</a>
+        <a href="philosophy.html">Investment Philosophy</a><a href="investors.html">For Investors</a><a
+            href="contact.html">Contact</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <header class="page-hero">
+        <div class="data-grid" aria-hidden="true"></div>
+        <div class="container">
+            <p class="page-hero-label">Contact</p>
+            <h1>Get in Touch</h1>
+            <p>We welcome enquiries from investors, institutions, and partners. Use the form or reach us directly — we
+                will respond promptly.</p>
+        </div>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-layout">
+
+                <!-- LEFT: Contact Info -->
+                <div data-aos="fade-right">
+                    <span class="section-label">Contact Information</span>
+                    <h2>Reach Us Directly</h2>
+                    <div class="divider"></div>
+                    <p>Our team is available to discuss investment enquiries, media relations, partnership
+                        opportunities, or any general questions you may have about Quintyx Capital Management.</p>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <strong>Email</strong>
+                            <a href="mailto:trishachheladiya2009@gmail.com">trishachheladiya2009@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <strong>Operations</strong>
+                            <span>Global</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <strong>Response Time</strong>
+                            <span>Within 2 business days</span>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top:2rem;padding:1.5rem;background:var(--card-bg);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:var(--radius-sm);">
+                        <p style="font-size:0.875rem;color:var(--white-muted);margin:0;line-height:1.75;">
+                            <strong style="color:var(--white);">Investor Enquiries:</strong> For investor-specific
+                            enquiries, including interest in future investment opportunities, please visit our <a
+                                href="investors.html" style="color:var(--cyan);">For Investors</a> page.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Contact Form -->
+                <div data-aos="fade-left">
+                    <div class="form-card">
+                        <h3>Send Us a Message</h3>
+                        <p>We review all enquiries and aim to respond within two business days.</p>
+
+                        <!-- Success Message -->
+                        <div class="form-success" id="contactSuccess">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="40"
+                                height="40" style="margin:0 auto 1rem;display:block;stroke:var(--cyan);">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                            <p style="color:var(--cyan);font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">Message
+                                Sent</p>
+                            <p style="color:var(--white-muted);font-size:0.9rem;">Thank you for reaching out. We have
+                                received your message and will respond within two business days.</p>
+                        </div>
+
+                        <form id="contactForm" novalidate>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="cName">Full Name <span class="required">*</span></label>
+                                    <input type="text" id="cName" name="name" class="form-control"
+                                        placeholder="Your full name" required autocomplete="name" />
+                                    <span class="form-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cEmail">Email Address <span class="required">*</span></label>
+                                    <input type="email" id="cEmail" name="email" class="form-control"
+                                        placeholder="you@example.com" required autocomplete="email" />
+                                    <span class="form-error"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cSubject">Subject <span class="required">*</span></label>
+                                <input type="text" id="cSubject" name="subject" class="form-control"
+                                    placeholder="What is your enquiry about?" required />
+                                <span class="form-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cMessage">Message <span class="required">*</span></label>
+                                <textarea id="cMessage" name="message" class="form-control"
+                                    placeholder="Please describe your enquiry in detail…" required
+                                    style="min-height:160px;"></textarea>
+                                <span class="form-error"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+
+                            <p class="disclaimer">
+                                Your message is handled in accordance with our <a href="risk-disclosure.html#privacy"
+                                    style="color:var(--cyan);">Privacy Policy</a>. We do not share your information with
+                                third parties.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo"><img src="images/logo-white.svg" alt="Quintyx" width="32" height="32" />
+                        <div class="logo-text">Quintyx <span>Capital</span></div>
+                    </div>
+                    <p>A global quantitative investment firm focused on systematic, AI-driven, multi-strategy investing.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="what-we-do.html">What We Do</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="philosophy.html">Investment Philosophy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Investors</h4>
+                    <ul>
+                        <li><a href="investors.html">Register Interest</a></li>
+                        <li><a href="risk-disclosure.html">Risk Disclosure</a></li>
+                        <li><a href="risk-disclosure.html#privacy">Privacy Policy</a></li>
+                        <li><a href="risk-disclosure.html#terms">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <a href="mailto:trishachheladiya2009@gmail.com"
+                            style="color:var(--white-muted);font-size:0.88rem;">trishachheladiya2009@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Quintyx Capital Management. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="risk-disclosure.html#privacy">Privacy Policy</a>
+                    <a href="risk-disclosure.html#terms">Terms of Use</a>
+                    <a href="risk-disclosure.html">Risk Disclosure</a>
+                </div>
+            </div>
+            <p class="footer-legal-note">This website is for informational purposes only. No investment advice is
+                provided. Past performance is not indicative of future results.</p>
+        </div>
+    </footer>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <p>We use cookies to improve your experience. <a href="risk-disclosure.html#cookies">Cookie Policy</a>.</p>
+        <button class="cookie-btn" id="cookieAccept">Accept</button>
+    </div>
+    <button class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quintyx Capital Management | Systematic Quantitative Investing</title>
+  <meta name="description" content="AI-driven quantitative asset management firm focused on systematic multi-strategy investing with institutional risk controls." />
+  <meta property="og:title" content="Quintyx Capital Management | Systematic Quantitative Investing" />
+  <meta property="og:description" content="Algo-driven quantitative strategies designed to deliver disciplined, risk-controlled returns across global markets." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #060f1e 0%, #0B1D3A 55%, #0D2145 100%);
+      overflow: hidden;
+    }
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .data-grid { z-index: 1; }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+      padding: 0 1.5rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .hero h1 span { color: var(--cyan); }
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: var(--white-muted);
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .hero .btn-group {
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s ease both;
+    }
+
+    /* ── WHO WE ARE ── */
+    .who-section {
+      background: var(--navy-mid);
+      padding: 100px 0;
+      text-align: center;
+    }
+    .who-section .big-text {
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      color: var(--white-muted);
+      max-width: 860px;
+      margin: 0 auto;
+      line-height: 1.85;
+    }
+
+    /* ── DIFFERENTIATORS ── */
+    .diff-section {
+      padding: 100px 0;
+      background: var(--navy);
+    }
+
+    /* ── BOTTOM CTA ── */
+    .home-cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, #091629 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .home-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0,212,255,0.07) 0%, transparent 65%);
+    }
+    .home-cta h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .home-cta p {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .home-cta .btn-group {
+      justify-content: center;
+      position: relative;
+    }
+
+    @media (max-width: 767px) {
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-logo" aria-label="Quintyx Capital Management home">
+      <img src="images/logo-white.svg" alt="Quintyx Capital Management" width="36" height="36" />
+      <div class="logo-name">Quintyx <span>Capital</span></div>
+    </a>
+    <ul class="navbar-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="what-we-do.html">What We Do</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="philosophy.html">Investment Philosophy</a></li>
+      <li><a href="investors.html" class="nav-cta">For Investors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" role="dialog" aria-label="Navigation menu">
+  <a href="index.html">Home</a>
+  <a href="what-we-do.html">What We Do</a>
+  <a href="about.html">About Us</a>
+  <a href="philosophy.html">Investment Philosophy</a>
+  <a href="investors.html">For Investors</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" aria-label="Hero section">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="data-grid" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Quintyx Capital Management</p>
+    <h1>Systematic Alpha.<br /><span>Engineered for the Future.</span></h1>
+    <p class="hero-sub">Algo-driven quantitative strategies designed to deliver disciplined, risk-controlled returns across global markets.</p>
+    <div class="btn-group">
+      <a href="what-we-do.html" class="btn btn-primary btn-lg">Explore Our Approach</a>
+      <a href="investors.html" class="btn btn-outline btn-lg">Register Investor Interest</a>
+    </div>
+  </div>
+  <div class="scroll-indicator" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+</section>
+
+<!-- ── WHO WE ARE ── -->
+<section class="who-section" aria-label="Who we are">
+  <div class="container">
+    <div data-aos="fade-up">
+      <span class="section-label">Who We Are</span>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">A Global Quantitative Investment Firm</h2>
+      <div class="divider divider-center"></div>
+    </div>
+    <p class="big-text" data-aos="fade-up" data-aos-delay="100">
+      Quintyx Capital Management is a global quantitative investment firm focused on systematic multi-asset strategies. We combine algorithmic precision, advanced risk management, and data-driven research to pursue consistent long-term performance.
+    </p>
+  </div>
+</section>
+
+<!-- ── WHAT MAKES US DIFFERENT ── -->
+<section class="diff-section" aria-label="What makes us different">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-label">Our Edge</span>
+      <h2 class="section-title">What Makes Us Different</h2>
+      <div class="divider divider-center"></div>
+      <p class="section-subtitle max-w-700">Three pillars that define our approach to quantitative investing.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card" data-aos="fade-up" data-aos-delay="0">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Multi-Strategy Allocation</h3>
+        <p>A diversified portfolio of uncorrelated quantitative strategies — from trend following to mean reversion — designed to perform across varying market conditions.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Institutional Risk Controls</h3>
+        <p>Drawdown limits, strict exposure controls, and portfolio-level risk monitoring ensure capital preservation is always the primary objective, not an afterthought.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Global Market Exposure</h3>
+        <p>We operate across FX, global equities, commodities, and fixed income — capturing opportunities wherever data and systematic signals point the way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ── -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Quantitative Strategies</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="80">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Global Asset Classes</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="160">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Automated Risk Monitoring</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="240">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Data-Driven Decision Making</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VISION ── -->
+<section class="statement-section" aria-label="Our vision">
+  <div class="container">
+    <div data-aos="fade-up">
+      <span class="section-label" style="display:block;text-align:center;margin-bottom:1.5rem;">Our Vision</span>
+      <blockquote class="statement-text">
+        "To build a globally respected quantitative asset management firm that empowers investors to <em>preserve and grow capital</em> in an inflationary world."
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOTTOM CTA ── -->
+<section class="home-cta" aria-label="Investor call to action">
+  <div class="container">
+    <div data-aos="fade-up">
+      <p class="section-label" style="display:inline-block;margin-bottom:1.25rem;">Start the Conversation</p>
+      <h2>Interested in Investing with Quintyx?</h2>
+      <p class="section-subtitle max-w-700" style="margin-bottom:2.5rem;">
+        We are currently preparing for our next phase of strategic growth. Register your interest to receive updates about future investment opportunities.
+      </p>
+      <div class="btn-group">
+        <a href="investors.html" class="btn btn-primary btn-lg">Register Your Interest</a>
+        <a href="philosophy.html" class="btn btn-outline btn-lg">Our Philosophy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="images/logo-white.svg" alt="Quintyx" width="32" height="32" />
+          <div class="logo-text">Quintyx <span>Capital</span></div>
+        </div>
+        <p>A global quantitative investment firm focused on systematic, AI-driven, multi-strategy investing with institutional-grade risk controls.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="what-we-do.html">What We Do</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="philosophy.html">Investment Philosophy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Investors</h4>
+        <ul>
+          <li><a href="investors.html">Register Interest</a></li>
+          <li><a href="risk-disclosure.html">Risk Disclosure</a></li>
+          <li><a href="risk-disclosure.html#privacy">Privacy Policy</a></li>
+          <li><a href="risk-disclosure.html#terms">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:trishachheladiya2009@gmail.com" style="color:var(--white-muted);font-size:0.88rem;">trishachheladiya2009@gmail.com</a>
+        </div>
+        <div class="contact-item" style="margin-top:0.75rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Global Operations</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Quintyx Capital Management. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="risk-disclosure.html#privacy">Privacy Policy</a>
+        <a href="risk-disclosure.html#terms">Terms of Use</a>
+        <a href="risk-disclosure.html">Risk Disclosure</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <p class="footer-legal-note">
+      This website is for informational purposes only and does not constitute an offer or solicitation to buy or sell any financial instrument or investment product. Past performance is not indicative of future results. Investment involves risk, including possible loss of principal. Quintyx Capital Management does not guarantee any specific outcome or profit. Please review our full <a href="risk-disclosure.html" style="color:var(--cyan);">Risk Disclosure</a> before making any investment decisions.
+    </p>
+  </div>
+</footer>
+
+<!-- ── COOKIE BANNER ── -->
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent">
+  <p>We use cookies to improve your experience. By continuing, you agree to our <a href="risk-disclosure.html#cookies">Cookie Policy</a>.</p>
+  <button class="cookie-btn" id="cookieAccept">Accept</button>
+</div>
+
+<!-- ── BACK TO TOP ── -->
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

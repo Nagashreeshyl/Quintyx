@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investment Philosophy | Quintyx Capital Management</title>
+    <meta name="description"
+        content="Five core principles that guide every investment decision at Quintyx Capital: data over emotion, risk before return, diversification, capital preservation, and long-term compounding." />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .philosophy-section {
+            padding: 100px 0;
+            background: var(--navy);
+        }
+
+        .philosophy-intro {
+            max-width: 760px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        .timeline-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Principle number glow on hover */
+        .timeline-item:hover .timeline-number {
+            box-shadow: 0 0 20px var(--cyan-glow);
+        }
+
+        /* Closing cta block */
+        .philosophy-closing {
+            background: var(--navy-mid);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .approach-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+            transition: border-color var(--transition), transform var(--transition);
+        }
+
+        .approach-card:hover {
+            border-color: var(--cyan-dim);
+            transform: translateY(-4px);
+        }
+
+        .approach-card svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
+        .approach-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .approach-card p {
+            font-size: 0.875rem;
+            color: var(--white-muted);
+        }
+
+        @media (max-width: 767px) {
+            .approach-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <img src="images/logo-white.svg" alt="Quintyx" width="36" height="36" />
+                <div class="logo-name">Quintyx <span>Capital</span></div>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="what-we-do.html">What We Do</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="philosophy.html">Investment Philosophy</a></li>
+                <li><a href="investors.html" class="nav-cta">For Investors</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="mobile-menu">
+        <a href="index.html">Home</a><a href="what-we-do.html">What We Do</a><a href="about.html">About Us</a>
+        <a href="philosophy.html">Investment Philosophy</a><a href="investors.html">For Investors</a><a
+            href="contact.html">Contact</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <header class="page-hero">
+        <div class="data-grid" aria-hidden="true"></div>
+        <div class="container">
+            <p class="page-hero-label">Investment Philosophy</p>
+            <h1>Five Principles.<br />One Unwavering Approach.</h1>
+            <p>Our investment philosophy is not a marketing statement — it is an operational framework. Five core
+                principles govern every strategy we build, every risk we take, and every capital decision we make.</p>
+        </div>
+    </header>
+
+    <!-- PHILOSOPHY PRINCIPLES TIMELINE -->
+    <section class="philosophy-section">
+        <div class="container">
+            <div class="philosophy-intro" data-aos="fade-up">
+                <span class="section-label">Core Principles</span>
+                <h2 class="section-title">The Quintyx Investment Framework</h2>
+                <div class="divider divider-center"></div>
+                <p>These five principles are not aspirational — they are embedded constraints in everything we build.
+                    Our strategies are designed to reflect them quantitatively, not just rhetorically.</p>
+            </div>
+
+            <div class="timeline-wrap">
+                <!-- Principle 1 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="0">
+                    <div class="timeline">
+                        <div class="timeline-number">1</div>
+                        <div class="timeline-content">
+                            <h3 style="color:var(--white);">Data Over Emotion</h3>
+                            <p>
+                                Every investment decision at Quintyx is derived from quantitative data, statistical
+                                evidence, and systematic models — not intuition, sentiment, or market narrative. We
+                                believe that human psychology introduces predictable biases into decision-making, and
+                                that removing discretionary judgment from the investment process is a structural
+                                advantage.
+                            </p>
+                            <p style="margin-top:0.8rem;">
+                                Our models are built on decades of historical data, stress-tested across multiple market
+                                regimes, and validated through rigorous out-of-sample testing. The objective: eliminate
+                                noise, amplify signal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 2 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline">
+                        <div class="timeline-number">2</div>
+                        <div class="timeline-content">
+                            <h3 style="color:var(--white);">Risk Before Return</h3>
+                            <p>
+                                Before we consider any potential return, we ask: what is the maximum drawdown scenario?
+                                What are the tail risks? How does this position behave in a stress environment? Risk is
+                                not a secondary consideration — it is the primary filter through which every opportunity
+                                is evaluated.
+                            </p>
+                            <p style="margin-top:0.8rem;">
+                                We set strict risk budgets for every strategy and at the portfolio level. Drawdown
+                                thresholds are hard constraints, not guidelines. Capital preservation is non-negotiable.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 3 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline">
+                        <div class="timeline-number">3</div>
+                        <div class="timeline-content">
+                            <h3 style="color:var(--white);">Diversification Across Uncorrelated Strategies</h3>
+                            <p>
+                                Concentration is the enemy of resilience. We deploy capital across multiple strategies —
+                                trend following, mean reversion, volatility, and multi-asset — specifically chosen for
+                                their low correlation with one another.
+                            </p>
+                            <p style="margin-top:0.8rem;">
+                                True diversification means that when one strategy faces headwinds, others may be
+                                generating positive contributions. This structural diversification is designed to smooth
+                                the overall return profile and reduce peak-to-trough drawdowns at the portfolio level.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 4 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline">
+                        <div class="timeline-number">4</div>
+                        <div class="timeline-content">
+                            <h3 style="color:var(--white);">Capital Preservation First</h3>
+                            <p>
+                                Capital that is lost cannot compound. The asymmetry of losses — where a 50% loss
+                                requires a 100% gain to recover — means that avoiding large drawdowns is mathematically
+                                as important as generating gains.
+                            </p>
+                            <p style="margin-top:0.8rem;">
+                                Our portfolio architecture is explicitly designed with this asymmetry in mind. We would
+                                rather accept a lower expected return in exchange for a materially reduced probability
+                                of large capital drawdowns. This is not timidity — it is mathematically rational
+                                long-term thinking.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 5 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline">
+                        <div class="timeline-number">5</div>
+                        <div class="timeline-content">
+                            <h3 style="color:var(--white);">Long-Term Compounding Mindset</h3>
+                            <p>
+                                Compounding is the most powerful force in wealth creation — but only when sustained over
+                                time without catastrophic interruptions. Our entire framework is designed to nurture
+                                compounding: consistent, disciplined, risk-controlled returns that accumulate
+                                meaningfully over years and decades.
+                            </p>
+                            <p style="margin-top:0.8rem;">
+                                We do not optimize for a single great quarter. We optimize for a systematic process that
+                                can be run reliably, at scale, across many market environments, for the long term.
+                                Patience and process over prediction.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPROACH IN PRACTICE -->
+    <section class="section" style="background:var(--navy-mid);">
+        <div class="container text-center">
+            <div data-aos="fade-up">
+                <span class="section-label">Philosophy in Practice</span>
+                <h2 class="section-title">How These Principles Translate to Action</h2>
+                <div class="divider divider-center"></div>
+                <p class="section-subtitle max-w-700">Philosophy without implementation is rhetoric. Here is how each
+                    principle is operationalized in our real investment process.</p>
+            </div>
+            <div class="approach-grid">
+                <div class="approach-card" data-aos="fade-up" data-aos-delay="0">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    <h4>Quantitative Model Development</h4>
+                    <p>Models built on rigorous statistical methodology, not pattern-matching or discretionary judgment.
+                    </p>
+                </div>
+                <div class="approach-card" data-aos="fade-up" data-aos-delay="80">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <h4>Hard Risk Constraints</h4>
+                    <p>Drawdown limits and exposure maximums are enforced programmatically — not left to human
+                        discretion.</p>
+                </div>
+                <div class="approach-card" data-aos="fade-up" data-aos-delay="160">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    <h4>Strategy Portfolio Construction</h4>
+                    <p>Capital allocated across uncorrelated strategies using risk parity and volatility-adjusted
+                        sizing.</p>
+                </div>
+                <div class="approach-card" data-aos="fade-up" data-aos-delay="0">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <h4>Continuous Monitoring</h4>
+                    <p>Real-time risk and performance monitoring ensures the portfolio operates within defined
+                        parameters at all times.</p>
+                </div>
+                <div class="approach-card" data-aos="fade-up" data-aos-delay="80">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    </svg>
+                    <h4>Research &amp; Iteration</h4>
+                    <p>Continuous research pipeline to validate, refine, and evolve our strategies as market
+                        microstructures change.</p>
+                </div>
+                <div class="approach-card" data-aos="fade-up" data-aos-delay="160">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <h4>Investor Transparency</h4>
+                    <p>Clear communication of strategy approach, risk framework, and portfolio methodology — no black
+                        boxes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="philosophy-closing">
+        <div class="container" data-aos="fade-up">
+            <span class="section-label" style="display:inline-block;margin-bottom:1.25rem;">Ready to Learn More?</span>
+            <h2 class="section-title">Explore Our Investment Approach</h2>
+            <p class="section-subtitle max-w-700" style="margin-bottom:2.5rem;">If our philosophy resonates with your
+                investment objectives, we invite you to register your interest and continue the conversation.</p>
+            <div class="btn-group" style="justify-content:center;">
+                <a href="investors.html" class="btn btn-primary btn-lg">Register Investor Interest</a>
+                <a href="what-we-do.html" class="btn btn-outline btn-lg">What We Do</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo"><img src="images/logo-white.svg" alt="Quintyx" width="32" height="32" />
+                        <div class="logo-text">Quintyx <span>Capital</span></div>
+                    </div>
+                    <p>A global quantitative investment firm focused on systematic, AI-driven, multi-strategy investing.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="what-we-do.html">What We Do</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="philosophy.html">Investment Philosophy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Investors</h4>
+                    <ul>
+                        <li><a href="investors.html">Register Interest</a></li>
+                        <li><a href="risk-disclosure.html">Risk Disclosure</a></li>
+                        <li><a href="risk-disclosure.html#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <a href="mailto:trishachheladiya2009@gmail.com"
+                            style="color:var(--white-muted);font-size:0.88rem;">trishachheladiya2009@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Quintyx Capital Management. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="risk-disclosure.html#privacy">Privacy Policy</a>
+                    <a href="risk-disclosure.html#terms">Terms of Use</a>
+                    <a href="risk-disclosure.html">Risk Disclosure</a>
+                </div>
+            </div>
+            <p class="footer-legal-note">This website is for informational purposes only. No investment advice is
+                provided. Past performance is not indicative of future results.</p>
+        </div>
+    </footer>
+    <div class="cookie-banner" id="cookieBanner">
+        <p>We use cookies to improve your experience. <a href="risk-disclosure.html#cookies">Cookie Policy</a>.</p>
+        <button class="cookie-btn" id="cookieAccept">Accept</button>
+    </div>
+    <button class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

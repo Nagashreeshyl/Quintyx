@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What We Do | Quintyx Capital Management</title>
+    <meta name="description"
+        content="Quintyx deploys multi-strategy quantitative investing across trend following, mean reversion, volatility strategies, and multi-asset global exposure." />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .strategy-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: var(--cyan-dim);
+        }
+
+        .strategy-icon-wrap {
+            width: 48px;
+            height: 48px;
+            background: var(--cyan-dim);
+            border: 1px solid var(--cyan-glow);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .strategy-icon-wrap svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .strategy-card h3 {
+            font-size: 1.1rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .strategy-card p {
+            font-size: 0.95rem;
+            color: var(--white-muted);
+        }
+
+        .risk-pillars {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .risk-pillar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: border-color var(--transition);
+        }
+
+        .risk-pillar:hover {
+            border-color: var(--cyan-dim);
+        }
+
+        .risk-pillar-num {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--cyan);
+            opacity: 0.4;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .risk-pillar h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.4rem;
+        }
+
+        .risk-pillar p {
+            font-size: 0.9rem;
+            color: var(--white-muted);
+        }
+
+        .vision-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 700px;
+            margin: 2rem auto 0;
+        }
+
+        .vision-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.25rem;
+            font-size: 0.975rem;
+            color: var(--white-muted);
+            transition: border-color var(--transition);
+        }
+
+        .vision-item:hover {
+            border-color: var(--cyan-dim);
+        }
+
+        .vision-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 767px) {
+            .risk-pillars {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── NAVIGATION ── -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo" aria-label="Quintyx Capital Management home">
+                <img src="images/logo-white.svg" alt="Quintyx" width="36" height="36" />
+                <div class="logo-name">Quintyx <span>Capital</span></div>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="what-we-do.html">What We Do</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="philosophy.html">Investment Philosophy</a></li>
+                <li><a href="investors.html" class="nav-cta">For Investors</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="mobile-menu">
+        <a href="index.html">Home</a>
+        <a href="what-we-do.html">What We Do</a>
+        <a href="about.html">About Us</a>
+        <a href="philosophy.html">Investment Philosophy</a>
+        <a href="investors.html">For Investors</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- ── PAGE HERO ── -->
+    <header class="page-hero">
+        <div class="data-grid" aria-hidden="true"></div>
+        <div class="container">
+            <p class="page-hero-label">What We Do</p>
+            <h1>Multi-Strategy<br />Quantitative Investing</h1>
+            <p>We deploy a diversified set of systematic strategies across global markets, combining algorithmic
+                precision with institutional-grade risk management to pursue disciplined, long-term performance.</p>
+        </div>
+    </header>
+
+    <!-- ── SECTION 1: SYSTEMATIC TRADING ── -->
+    <section class="section" style="background:var(--navy);">
+        <div class="container">
+            <div class="grid-2" style="gap:4rem;align-items:start;">
+                <div data-aos="fade-right">
+                    <span class="section-label">Our Approach</span>
+                    <h2 class="section-title">Systematic Trading at Scale</h2>
+                    <div class="divider"></div>
+                    <p style="margin-bottom:1.25rem;">
+                        Quantitative investing removes emotion from the equation. Every trade decision at Quintyx is
+                        derived from rigorous data analysis, mathematical models, and systematic signals — not intuition
+                        or sentiment.
+                    </p>
+                    <p style="margin-bottom:1.25rem;">
+                        Our strategies are diversified across multiple uncorrelated approaches, each designed to perform
+                        across different market regimes. When one strategy faces headwinds, others may offset —
+                        producing a smoother return profile.
+                    </p>
+                    <p>
+                        At the core of our portfolio is a risk-first philosophy: we allocate capital with strict
+                        drawdown controls and position limits, ensuring that capital preservation always remains the
+                        foundation of every decision.
+                    </p>
+                </div>
+                <div data-aos="fade-left" style="display:flex;flex-direction:column;gap:1.25rem;">
+                    <div class="card" style="flex:1;padding:1.5rem;">
+                        <h3 style="color:var(--white);font-size:1rem;margin-bottom:0.5rem;">Algorithmic Signals</h3>
+                        <p style="font-size:0.9rem;">Data-driven entry and exit signals generated by quantitative
+                            models, free from human bias and emotional decision-making.</p>
+                    </div>
+                    <div class="card" style="flex:1;padding:1.5rem;">
+                        <h3 style="color:var(--white);font-size:1rem;margin-bottom:0.5rem;">Strategy Diversification
+                        </h3>
+                        <p style="font-size:0.9rem;">Multiple uncorrelated strategy buckets designed to complement each
+                            other across varying market environments.</p>
+                    </div>
+                    <div class="card" style="flex:1;padding:1.5rem;">
+                        <h3 style="color:var(--white);font-size:1rem;margin-bottom:0.5rem;">Risk-First Portfolio Design
+                        </h3>
+                        <p style="font-size:0.9rem;">Every allocation decision begins with risk analysis — not return
+                            targets. Drawdown control and exposure limits are non-negotiable constraints.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 2: STRATEGY CATEGORIES ── -->
+    <section class="section" style="background:var(--navy-mid);">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-label">Strategy Categories</span>
+                <h2 class="section-title">Four Core Strategy Buckets</h2>
+                <div class="divider divider-center"></div>
+                <p class="section-subtitle max-w-700">Each strategy is independently researched, rigorously back-tested,
+                    and sized appropriately within the overall portfolio framework. No speculative concentration —
+                    systematic allocation throughout.</p>
+            </div>
+            <div class="grid-4">
+                <div class="strategy-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="strategy-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="4 17 10 11 14 15 22 7" />
+                            <polyline points="15 7 22 7 22 14" />
+                        </svg>
+                    </div>
+                    <h3>Trend Following</h3>
+                    <p>Systematic capture of sustained directional price movements across asset classes using
+                        momentum-based signals and disciplined trend identification.</p>
+                </div>
+                <div class="strategy-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="strategy-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M23 7l-7 7-4-4-7 7" />
+                            <path d="M17 7h6v6" />
+                        </svg>
+                    </div>
+                    <h3>Mean Reversion</h3>
+                    <p>Identifying statistically significant deviations from fair value and systematically positioning
+                        for a return to equilibrium within defined risk parameters.</p>
+                </div>
+                <div class="strategy-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="strategy-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <h3>Volatility Strategies</h3>
+                    <p>Systematic exploitation of volatility patterns, term structure dynamics, and volatility regime
+                        shifts using quantitative volatility forecasting models.</p>
+                </div>
+                <div class="strategy-card" data-aos="fade-up" data-aos-delay="240">
+                    <div class="strategy-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </div>
+                    <h3>Multi-Asset Exposure</h3>
+                    <p>Diversified exposure across FX, global equities, commodities, and fixed income — ensuring the
+                        portfolio is not confined to a single market or geography.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SECTION 3: RISK MANAGEMENT ── -->
+    <section class="section" style="background:var(--navy);">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-label">Risk Framework</span>
+                <h2 class="section-title">Institutional Risk Management</h2>
+                <div class="divider divider-center"></div>
+                <p class="section-subtitle max-w-700">Risk management is not a feature of our process — it is the
+                    foundation of it. Four pillars govern every capital allocation decision we make.</p>
+            </div>
+            <div class="risk-pillars">
+                <div class="risk-pillar" data-aos="fade-up" data-aos-delay="0">
+                    <div class="risk-pillar-num">01</div>
+                    <div>
+                        <h4>Capital Allocation Discipline</h4>
+                        <p>Systematic sizing rules ensure no single strategy or position receives excessive capital.
+                            Allocation is driven by risk contribution, not conviction alone.</p>
+                    </div>
+                </div>
+                <div class="risk-pillar" data-aos="fade-up" data-aos-delay="80">
+                    <div class="risk-pillar-num">02</div>
+                    <div>
+                        <h4>Drawdown Control Systems</h4>
+                        <p>Pre-defined drawdown thresholds trigger systematic de-risking procedures, limiting capital
+                            erosion during adverse market environments.</p>
+                    </div>
+                </div>
+                <div class="risk-pillar" data-aos="fade-up" data-aos-delay="160">
+                    <div class="risk-pillar-num">03</div>
+                    <div>
+                        <h4>Portfolio-Level Risk Monitoring</h4>
+                        <p>Continuous, real-time monitoring of aggregate portfolio risk metrics — VaR, correlation, and
+                            stress-test scenarios — ensures overall exposure stays within defined parameters.</p>
+                    </div>
+                </div>
+                <div class="risk-pillar" data-aos="fade-up" data-aos-delay="240">
+                    <div class="risk-pillar-num">04</div>
+                    <div>
+                        <h4>Strict Exposure Limits</h4>
+                        <p>Hard limits on individual position size, sector concentration, and geographic exposure
+                            prevent any single bet from materially impacting the portfolio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── MISSION STATEMENT ── -->
+    <section class="statement-section">
+        <div class="container">
+            <div data-aos="fade-up">
+                <span class="section-label" style="display:block;text-align:center;margin-bottom:1.5rem;">Our
+                    Mission</span>
+                <p class="statement-text">
+                    "To deliver <em>disciplined, systematic investment solutions</em> that help investors beat inflation
+                    and build long-term financial freedom."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── LONG-TERM VISION ── -->
+    <section class="section" style="background:var(--navy);">
+        <div class="container text-center">
+            <div data-aos="fade-up">
+                <span class="section-label">Long-Term Vision</span>
+                <h2 class="section-title">Where We Are Headed</h2>
+                <div class="divider divider-center"></div>
+            </div>
+            <div class="vision-list">
+                <div class="vision-item" data-aos="fade-up" data-aos-delay="0">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    AI-driven allocation engine with continuous learning and adaptive signal generation
+                </div>
+                <div class="vision-item" data-aos="fade-up" data-aos-delay="60">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Multi-asset global strategies spanning all major geographies and asset classes
+                </div>
+                <div class="vision-item" data-aos="fade-up" data-aos-delay="120">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Institutional-grade infrastructure built for scale, transparency, and reliability
+                </div>
+                <div class="vision-item" data-aos="fade-up" data-aos-delay="180">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Long-term capital partnerships with aligned, patient investors
+                </div>
+            </div>
+            <div style="margin-top:3rem;" data-aos="fade-up" data-aos-delay="240">
+                <a href="investors.html" class="btn btn-primary btn-lg">Express Investor Interest</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="images/logo-white.svg" alt="Quintyx" width="32" height="32" />
+                        <div class="logo-text">Quintyx <span>Capital</span></div>
+                    </div>
+                    <p>A global quantitative investment firm focused on systematic, AI-driven, multi-strategy investing.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="what-we-do.html">What We Do</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="philosophy.html">Investment Philosophy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Investors</h4>
+                    <ul>
+                        <li><a href="investors.html">Register Interest</a></li>
+                        <li><a href="risk-disclosure.html">Risk Disclosure</a></li>
+                        <li><a href="risk-disclosure.html#privacy">Privacy Policy</a></li>
+                        <li><a href="risk-disclosure.html#terms">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <a href="mailto:trishachheladiya2009@gmail.com"
+                            style="color:var(--white-muted);font-size:0.88rem;">trishachheladiya2009@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Quintyx Capital Management. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="risk-disclosure.html#privacy">Privacy Policy</a>
+                    <a href="risk-disclosure.html#terms">Terms of Use</a>
+                    <a href="risk-disclosure.html">Risk Disclosure</a>
+                </div>
+            </div>
+            <p class="footer-legal-note">This website is for informational purposes only. No investment advice is
+                provided. Past performance is not indicative of future results.</p>
+        </div>
+    </footer>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <p>We use cookies to improve your experience. By continuing, you agree to our <a
+                href="risk-disclosure.html#cookies">Cookie Policy</a>.</p>
+        <button class="cookie-btn" id="cookieAccept">Accept</button>
+    </div>
+    <button class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

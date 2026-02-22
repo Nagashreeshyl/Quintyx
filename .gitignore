@@ -1,0 +1,9 @@
+.vercel
+.env*.local
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
